@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кейс №5: Анимация дрожания</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .error-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            border-color: #ef4444 !important; /* Красная рамка при ошибке */
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Базовые стили поля ввода */
+        .input-field {
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen font-sans">
+
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm">
+        <h2 class="text-2xl font-bold text-slate-800 mb-6 text-center">Вход в систему</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">Пароль</label>
+                <input 
+                    type="password" 
+                    id="passwordInput"
+                    placeholder="Введите пароль..."
+                    class="input-field w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-blue-500 text-slate-800"
+                >
+            </div>
+
+            <button 
+                onclick="triggerError()"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200"
+            >
+                Войти
+            </button>
+        </div>
+
+        <p class="mt-4 text-center text-xs text-slate-400">
+            Нажмите кнопку, чтобы имитировать неверный пароль
+        </p>
+    </div>
+
+    <script>
+        function triggerError() {
+            const input = document.getElementById('passwordInput');
+            
+            // Удаляем класс, если он уже был (чтобы можно было запустить повторно)
+            input.classList.remove('error-shake');
+            
+            // Форсируем перерисовку (reflow) для перезапуска анимации
+            void input.offsetWidth;
+            
+            // Добавляем класс анимации
+            input.classList.add('error-shake');
+        }
+    </script>
+
+</body>
+</html>
